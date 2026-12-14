@@ -1,0 +1,14 @@
+# 构建产物
+.build/
+.build_old*/
+dist/
+build_*.log
+
+# IDE / 系统
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时
+*.o
+*.obj
