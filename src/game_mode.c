@@ -606,7 +606,7 @@ static void game_task(void *arg)
             int final_score = s_state.score;
             tal_mutex_unlock(s_mutex);
             /* 这里不再播「哈哈你失败了」（SND_SHIBAI），改成播报本轮最终
-             * 得分，课堂结束语更具体、也更有正反馈。 */
+             * 得分，结算语音更具体、也更有正反馈。 */
             sound_fx_play_score(final_score);
             play_game_over(hdl);
             hw_event_publish(HW_EVT_GAME_OVER, NULL);

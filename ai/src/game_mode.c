@@ -63,10 +63,10 @@ static void game_reset(void);
 #define BREATH_FAST_PERIOD (LED_BREATHE_PERIOD / 3)  /* 20 ticks ≈ 0.6 s   */
 
 /* 下落序列：4 组可切换，全部是固定序列（保证可学习），由 MCP 的
- * sequence_id 选择。0 = 课程版 1.0.0 原版教学序列。 */
+ * sequence_id 选择。0 = v1.0.0 基线序列。 */
 #define GAME_SEQ_LEN 16
 static const BULLET_COLOR_E s_fall_seqs[4][GAME_SEQ_LEN] = {
-    /* 0 = 原版，教学标准序列 */
+    /* 0 = 基线序列 */
     { COLOR_RED, COLOR_GREEN, COLOR_RED, COLOR_RED,
       COLOR_YELLOW, COLOR_GREEN, COLOR_YELLOW, COLOR_RED,
       COLOR_GREEN, COLOR_GREEN, COLOR_RED, COLOR_YELLOW,
@@ -643,7 +643,7 @@ static void game_task(void *arg)
             tal_mutex_unlock(s_mutex);
             s_last_score = final_score;
             /* 1.2.0 起：这里不再播「哈哈你失败了」（SND_SHIBAI），改成播报
-             * 本轮最终得分，课堂结束语更具体、也更有正反馈。 */
+             * 本轮最终得分，结算语音更具体、也更有正反馈。 */
             sound_fx_play_score(final_score);
             play_game_over(hdl);
             hw_event_publish(HW_EVT_GAME_OVER, NULL);
@@ -695,7 +695,7 @@ static void game_reset(void)
     /* 1.1.10 兜底：即使规则表因任何原因（初始化顺序被改、MCP 写入异常）
      * 还是全零，也绝不允许把 lives_init 带进开局 —— lives=0 会让
      * game_task 第一帧就走「判负」分支并退出，用户看到的就是「按一次没反应」。
-     * 这里直接回退 normal 预设（= 课程版 1.0.0 默认参数）。 */
+     * 这里直接回退 normal 预设（= 默认参数）。 */
     if (g_rule.lives_init == 0 || g_rule.lives_win == 0 ||
         g_rule.spawn_interval_ticks == 0 || g_rule.fall_speed_ticks == 0) {
         game_rule_profile_apply_preset("normal");

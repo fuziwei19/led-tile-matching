@@ -6,7 +6,7 @@
  * （ai_chat_init / ai_mcp_init）接进原本离线的游戏工程，
  * 同时给 game_audio_arbiter 提供三个麦克风 / 播放器钩子。
  *
- * 与「离线课程版」的关系
+ * 与「离线版」的关系
  * ──────────────────────
  * 离线版 main() 直接进 tuya_app_main()，没有 tuya_iot_init、KV、CLI、
  * authorize，所以 tyutool_cli authorize 写不进码、设备也上不了云。
@@ -72,7 +72,7 @@ OPERATE_RET ai_wakeup_enable(bool enable);
 OPERATE_RET ai_dialog_talk_now(void);
 
 /* ── game_audio_arbiter 的三个钩子 ──────────────────────────────────────
- * 内部转调 ai_wakeup_enable()，为课程旧代码保留的兼容别名。
+ * 内部转调 ai_wakeup_enable()，为旧代码保留的兼容别名。
  */
 void ai_dialog_input_start(void);
 void ai_dialog_input_stop(void);

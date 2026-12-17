@@ -36,8 +36,8 @@ static const char *GAME_RULE_SET_DESC =
     "超出范围会自动钳制到边界。返回 true 表示修改成功。";
 
 static const char *GAME_PRESET_DESC =
-    "一次套用整组游戏难度预设。preset 取值：easy(新手) / normal(标准,同课程版1.0.0) "
-    "/ hard(挑战) / demo(展厅演示)。用户说「简单一点」「恢复正常」「太难了」时优先用本工具，"
+    "一次套用整组游戏难度预设。preset 取值：easy(简单) / normal(默认) / "
+    "hard(困难) / demo(自动演示)。用户说「简单一点」「恢复正常」「太难了」时优先用本工具，"
     "比逐条 game_rule_set 更稳妥。返回 true 表示成功。";
 
 static const char *GAME_CONTROL_DESC =
@@ -45,7 +45,7 @@ static const char *GAME_CONTROL_DESC =
     "resume(继续) / restart(重新开始)。返回 true 表示成功。";
 
 static const char *GAME_EFFECT_DESC =
-    "让灯带播放展示灯效，用于讲解或吸引观众。effect 取值：off / comet / breathe / "
+    "让灯带播放展示灯效。effect 取值：off / comet / breathe / "
     "running / strobe / rainbow / gradient / meteor / fireworks。"
     "若游戏正在进行会先自动结束游戏。返回 true 表示成功。";
 
@@ -215,7 +215,7 @@ static OPERATE_RET __game_status_get(const MCP_PROPERTY_LIST_T *properties,
     cJSON_AddBoolToObject(json, "active", game_mode_is_active() ? 1 : 0);
     cJSON_AddBoolToObject(json, "paused", game_mode_is_paused() ? 1 : 0);
     /* 只有上一局的最终得分，没有实时分数：游戏过程中刻意不对外暴露，
-     * 保证「打完一局才知道几分」的课堂节奏。 */
+     * 保证「打完一局才知道几分」的结算节奏。 */
     cJSON_AddNumberToObject(json, "last_score", game_mode_get_last_score());
     cJSON_AddStringToObject(json, "presets", game_rule_profile_preset_list());
     ai_mcp_return_value_set_json(ret_val, json);

@@ -4,7 +4,7 @@
  *
  * 背景
  * ────
- * 课程版 1.0.0 把游戏规则写死在 game_mode.c 的 #define 里（下落速度、
+ * v1.0.0 把游戏规则写死在 game_mode.c 的 #define 里（下落速度、
  * 生成间隔、初始生命、通关生命、连击阈值……）。MCU 上没有编译器，
  * 大模型不可能「说一句话就改 C 源码」。可行且可靠的做法是：
  *
@@ -68,7 +68,7 @@ typedef struct {
 } game_rule_desc_t;
 
 /**
- * @brief 载入默认规则（数值与课程版 1.0.0 完全一致）。
+ * @brief 载入默认规则（数值与 v1.0.0 基线完全一致）。
  *        必须在 game_mode_init() 之前调用一次。
  */
 void game_rule_profile_init(void);

@@ -692,7 +692,7 @@ OPERATE_RET ai_dialog_bridge_init(void)
 
     PR_NOTICE("dialog bridge: starting, PID=%s", TUYA_PRODUCT_ID);
 
-    /* 1. 云栈依赖的运行时服务。离线课程版没有这些，必须补齐，
+    /* 1. 云栈依赖的运行时服务。离线版没有这些，必须补齐，
      *    否则 authorize 写不进 KV、CLI 也没有，tyutool_cli 写码无响应。 */
     cJSON_InitHooks(&(cJSON_Hooks){.malloc_fn = tal_malloc, .free_fn = tal_free});
 

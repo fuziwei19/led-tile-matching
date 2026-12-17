@@ -79,7 +79,7 @@ void sound_fx_volume_step(int delta);
 int sound_fx_volume_level(void);
 
 /**
- * @brief 音频通路状态，用于无串口环境下的现场诊断。
+ * @brief 音频通路状态，用于无串口环境下的状态诊断。
  *
  * 这块板子的日志口（COM39/COM40）在这版 SDK 里收不到任何输出，音频出问题
  * 时没法看错误码。所以把状态透出来，由游戏用灯带颜色显示：

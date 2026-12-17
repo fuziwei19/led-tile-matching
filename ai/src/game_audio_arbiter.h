@@ -2,7 +2,7 @@
  * @file game_audio_arbiter.h
  * @brief 灯带消消乐 AI 版：游戏音效 / 语音对话 的音频分时仲裁
  *
- * 设计前提（2026-11-13 定案，讲师样机 1 台）
+ * 设计前提
  * ─────────────────────────────────────────
  * 游戏音效（sound_fx.c 的 tdl_audio_play）和 AI 的 ASR/TTS
  * （consumer_speaker.c）本来就是同一个 AUDIO_CODEC_NAME 节点，

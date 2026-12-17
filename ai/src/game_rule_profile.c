@@ -2,7 +2,7 @@
  * @file game_rule_profile.c
  * @brief 灯带消消乐运行时规则表实现
  *
- * 默认值逐项对齐课程版 1.0.0 的 game_mode.c：
+ * 默认值逐项对齐 v1.0.0 基线的 game_mode.c：
  *   GAME_FALL_SPEED_BASE=3 / GAME_SPAWN_BASE=10 / GAME_MAX_LIVES_INIT=3
  *   GAME_MAX_LIVES=8 / LASER_COMBO_THRESH_3=3 / LASER_COMBO_THRESH_9=9
  *   GAME_MAX_BRIGHTNESS=50 / GAME_IDLE_TIMEOUT=30000ms
@@ -28,17 +28,17 @@ static const game_rule_desc_t s_rule_desc[GAME_RULE_COUNT] = {
     [GAME_RULE_IDLE_TIMEOUT_MS]   = { "idle_timeout_ms",   5000, 120000, "无操作待机超时毫秒"               },
 };
 
-/* 预设：一次改一整组，比逐条 set 更适合课堂口令 */
+/* 预设：一次改一整组，比逐条 set 更适合一句话指令 */
 typedef struct {
     const char          *name;
     game_rule_profile_t  profile;
 } game_rule_preset_t;
 
 static const game_rule_preset_t s_presets[] = {
-    { "easy",   { 4, 14, 4,  6, 3,  9, 0, 30000 } },  /* 四年级 / 首次上手 */
-    { "normal", { 3, 10, 3,  8, 3,  9, 0, 30000 } },  /* = 课程版 1.0.0   */
-    { "hard",   { 2,  6, 2, 10, 4, 12, 2, 20000 } },  /* 高年级 / 挑战     */
-    { "demo",   { 3,  8, 3,  6, 2,  6, 1, 10000 } },  /* 展厅自动演示     */
+    { "easy",   { 4, 14, 4,  6, 3,  9, 0, 30000 } },  /* 慢 / 稀 / 4 命开局 */
+    { "normal", { 3, 10, 3,  8, 3,  9, 0, 30000 } },  /* 默认参数          */
+    { "hard",   { 2,  6, 2, 10, 4, 12, 2, 20000 } },  /* 快 / 密 / 2 命开局 */
+    { "demo",   { 3,  8, 3,  6, 2,  6, 1, 10000 } },  /* 密 / 6 连击放激光 */
 };
 #define GAME_RULE_PRESET_COUNT  (sizeof(s_presets) / sizeof(s_presets[0]))
 

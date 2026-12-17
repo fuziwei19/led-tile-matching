@@ -81,7 +81,7 @@ void sound_fx_volume_step(int delta);
 int sound_fx_volume_level(void);
 
 /**
- * @brief 音频通路状态，用于无串口环境下的现场诊断。
+ * @brief 音频通路状态，用于无串口环境下的状态诊断。
  *
  * 这块板子的日志口（COM39/COM40）在这版 SDK 里收不到任何输出，音频出问题
  * 时没法看错误码。所以把状态透出来，由游戏用灯带颜色显示：
@@ -95,7 +95,7 @@ int sound_fx_status(void);
 
 /* ── AI 对话模式（仅 AI 版使用）────────────────────────────────────────
  * 暂停游戏进入语音对话时挂起游戏音效，退出对话时恢复。
- * 由 game_audio_arbiter 的钩子调用，普通课程版不需要用。
+ * 由 game_audio_arbiter 的钩子调用，离线版不需要用。
  */
 void sound_fx_suspend(void);
 void sound_fx_resume(void);
