@@ -1,0 +1,15 @@
+# 统一行尾：仓库内一律 LF（开发机 Windows 默认 autocrlf=true）
+* text=auto eol=lf
+
+# 固件 / 图片：二进制，禁止任何行尾转换
+*.bin binary
+*.png binary
+*.jpg binary
+*.gif binary
+
+# Shell 脚本保持 LF（Git Bash 执行）
+*.sh text eol=lf
+
+# Windows 批处理保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf

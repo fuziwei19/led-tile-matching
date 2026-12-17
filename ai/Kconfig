@@ -1,0 +1,15 @@
+menu "configure app (led-tile-matching-ai)"
+
+config TUYA_PRODUCT_ID
+    string "product ID of project"
+    default "ytqunkrsa49iwtrx"
+
+config ENABLE_GAME_AI_DIALOG
+    bool "enable cloud AI dialog bridge (game / voice time-sharing)"
+    default y
+
+config ENABLE_GAME_MCP_TOOLS
+    bool "register game MCP tools into SDK ai_mcp_tools"
+    default y
+
+endmenu
